@@ -1,0 +1,146 @@
+/* Groww Light Default Layout Resets */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color, #f4f7fb);
+    transition: background-color 0.3s ease;
+}
+
+[data-theme="light"] {
+    --bg-color: #f4f7fb;
+    --card-bg: #FFFFFF;
+    --border-color: rgba(0, 0, 0, 0.05); /* Ghost border */
+    --text-main: #1F1F1F;
+    --text-muted: #6b7280;
+    --primary-green: #00d09c;
+    --alert-red: #eb5b3c;
+    --neon-blue: #5367ff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+    --bg-color: #0d1419;
+    --card-bg: #151c22;
+    --border-color: transparent;
+    --text-main: #dce3eb;
+    --text-muted: #bacac1;
+    --primary-green: #00d09c;
+    --alert-red: #eb5b3c;
+    --neon-blue: #5367ff;
+    --shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* Glassmorphism/Card Class updated to Border Radius 16px & Soft Shadows - No Line Mandate */
+.glass-card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    height: 100%;
+    color: var(--text-main);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 28px 54px rgba(0, 0, 0, 0.5);
+}
+
+.text-main { color: var(--text-main); }
+.text-muted { color: var(--text-muted); font-size: 13px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;}
+
+/* Custom Table constraints */
+.pulse-table {
+    color: var(--text-main);
+    font-size: 13px;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Tonal shifting */
+}
+.pulse-table th {
+    color: var(--text-muted);
+    font-weight: 400;
+    padding-bottom: 8px;
+    border-bottom: none;
+}
+.pulse-table td {
+    padding: 12px 16px;
+    background-color: #0d1419; /* Tonal shift from card-bg */
+    border-bottom: none;
+}
+
+/* Header Ticker Animation */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    border-bottom: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.ticker-content {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+    gap: 60px;
+    font-family: 'Inter', inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.ticker-content:hover { animation-play-state: paused; }
+
+.ticker-item {
+    display: flex;
+    gap: 8px;
+}
+.ticker-gain { color: var(--primary-green); }
+.ticker-loss { color: var(--alert-red); }
+
+@keyframes marquee {
+    0%   { transform: translateX(50vw); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Hide native Dropdown stuff strictly for Search */
+.searchbar-custom {
+    border-radius: 16px !important;
+    background-color: var(--card-bg) !important;
+    box-shadow: var(--shadow) !important;
+    padding: 4px !important;
+    max-width: 600px;
+    margin: 0 auto;
+    border: none;
+}
+.Select-control {
+    background-color: var(--card-bg) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.is-open>.Select-control { background-color: var(--card-bg) !important; color: var(--text-main) !important; border: none; }
+
+/* Custom Dash Tabs */
+.custom-tabs { margin-bottom: 24px; border: none; }
+.custom-tab {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    color: var(--text-muted) !important;
+    padding: 12px !important;
+    font-weight: 500 !important;
+    transition: color 0.2s, border-color 0.2s;
+}
+.custom-tab:hover { color: var(--text-main) !important; }
+.custom-tab--selected {
+    color: var(--text-main) !important;
+    border-bottom: 3px solid var(--primary-green) !important;
+    font-weight: 700 !important;
+}
+

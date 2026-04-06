@@ -1,0 +1,35 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# C++ / Native Build Artifacts
+*.pyd
+*.dll
+*.lib
+*.exp
+*.obj
+*.o
+build/
+
+# Databases & Data
+*.db
+*.sqlite3
+quantedge.db
+data/*.csv
+data/*.json
+
+# Logs and Debug
+*.log
+debug.txt
+.vscode/
+.idea/
